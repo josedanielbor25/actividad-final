@@ -21,8 +21,11 @@ COPY . .
 # Instalar dependencias de PHP
 RUN composer install --no-dev --prefer-dist --no-interaction
 
-# Generar key de la aplicación
-RUN php artisan key:generate
+# Configurar .env para producción y generar key
+RUN cp .env.example .env \
+    && sed -i 's/APP_ENV=.*/APP_ENV=production/' .env \
+    && sed -i 's/APP_DEBUG=.*/APP_DEBUG=false/' .env \
+    && php artisan key:generate
 
 # Crear base de datos SQLite
 RUN touch database/database.sqlite && php artisan migrate --force
