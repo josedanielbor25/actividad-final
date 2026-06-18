@@ -1,14 +1,10 @@
 services:
   - type: web
-    name: unicomputo-system
-    runtime: php
-    buildCommand: |
-      composer install --no-dev --prefer-dist
-      php artisan key:generate
-      php artisan config:cache
-      php artisan route:cache
-      php artisan view:cache
-    startCommand: php artisan serve --host=0.0.0.0 --port=$PORT
+    name: proyectofinal
+    runtime: docker
+    repo: https://github.com/josedanielbor25/actividad-final.git
+    plan: free
+    branch: master
     envVars:
       - key: APP_ENV
         value: production
@@ -20,3 +16,5 @@ services:
         value: sqlite
       - key: SESSION_DRIVER
         value: file
+      - key: APP_URL
+        value: https://proyectofinal.onrender.com
