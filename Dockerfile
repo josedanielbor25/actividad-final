@@ -1,12 +1,3 @@
-# Stage 1: Build assets con Node
-FROM node:20-alpine AS node-build
-WORKDIR /app
-COPY package.json package-lock.json .npmrc postcss.config.js tailwind.config.js vite.config.js ./
-RUN npm install
-COPY resources/ ./resources/
-RUN npm run build
-
-# Stage 2: PHP runtime
 FROM php:8.3-cli
 
 WORKDIR /app
@@ -16,6 +7,14 @@ RUN apt-get update && apt-get install -y \
     git \
     unzip \
     libsqlite3-dev \
+    curl \
+    gnupg \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalar Node.js 20 y npm
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
 
 # Instalar extensiones PHP
@@ -27,8 +26,8 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Copiar archivos del proyecto
 COPY . .
 
-# Copiar assets compilados desde stage 1
-COPY --from=node-build /app/public/build ./public/build
+# Instalar dependencias de Node y compilar assets
+RUN npm install && npm run build
 
 # Instalar dependencias de PHP
 RUN composer install --no-dev --prefer-dist --no-interaction
@@ -41,6 +40,9 @@ RUN cp .env.example .env \
 
 # Crear base de datos SQLite
 RUN touch database/database.sqlite && php artisan migrate --force
+
+# Verificar que los assets existen
+RUN ls -la public/build/ && cat public/build/manifest.json
 
 EXPOSE 8000
 
