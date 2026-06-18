@@ -36,7 +36,7 @@ RUN composer install --no-dev --prefer-dist --no-interaction
 RUN cp .env.example .env \
     && sed -i 's/APP_ENV=.*/APP_ENV=production/' .env \
     && sed -i 's/APP_DEBUG=.*/APP_DEBUG=false/' .env \
-    && sed -i 's|APP_URL=.*|APP_URL=https://proyectofinal.onrender.com|' .env \
+    && sed -i 's|APP_URL=.*|APP_URL=https://actividad-final-ridr.onrender.com|' .env \
     && sed -i 's/SESSION_DRIVER=.*/SESSION_DRIVER=file/' .env \
     && sed -i 's/CACHE_STORE=.*/CACHE_STORE=file/' .env \
     && sed -i 's/SESSION_DOMAIN=.*/SESSION_DOMAIN=null/' .env \

@@ -17,4 +17,4 @@ services:
       - key: SESSION_DRIVER
         value: file
       - key: APP_URL
-        value: https://proyectofinal.onrender.com
+        value: https://actividad-final-ridr.onrender.com
